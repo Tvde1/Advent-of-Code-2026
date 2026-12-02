@@ -9,7 +9,7 @@ var text = new FigletText($"Advent of Code {year}")
     .Color(Color.Green);
 AnsiConsole.Write(text);
 
-var todaysStrategies = DiscoverPuzzle();
+var todaysStrategies = DiscoverPuzzle(1);
 
 var c = new Calendar(todaysStrategies.First().Year, 12)
     .Culture("en-GB")
@@ -68,11 +68,11 @@ else if (runAnswer == "Benchmark")
 
 return;
 
-static List<IGeneratedPuzzle> DiscoverPuzzle()
+static List<IGeneratedPuzzle> DiscoverPuzzle(int? dayOverride = null)
 {
     return PuzzleCollection.Puzzles.GroupBy(x => (x.Year, x.Day))
         .OrderByDescending(x => x.Key.Year * 100 + x.Key.Day)
-        .First()
+        .First(x => dayOverride is null || dayOverride == x.Key.Day)
         .ToList();
 }
 
