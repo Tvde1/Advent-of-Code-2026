@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="./AoC.Console/AoC.Console.csproj" />
+  <Project Path="./AoC.SourceGens/AoC.SourceGens.csproj" />
+</Solution>
