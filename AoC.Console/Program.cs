@@ -9,7 +9,7 @@ var text = new FigletText($"Advent of Code {year}")
     .Color(Color.Green);
 AnsiConsole.Write(text);
 
-var todaysStrategies = DiscoverPuzzle(1);
+var todaysStrategies = DiscoverPuzzle();
 
 var c = new Calendar(todaysStrategies.First().Year, 12)
     .Culture("en-GB")
@@ -34,6 +34,8 @@ if (runAnswer == "Run")
         .AddColumns(new TableColumn("Part 1"), new TableColumn("Part 2"))
         .AddEmptyRow()
         .AddEmptyRow();
+
+    puzzle.RunTests();
 
     await AnsiConsole.Live(table)
         .StartAsync(async ctx =>

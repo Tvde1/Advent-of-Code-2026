@@ -69,4 +69,8 @@ public class Day02 : IPuzzle<int>
     }
 
     public string PrettyPrint(int output) => output.ToString();
+
+    public void AssertTests()
+    {
+    }
 }

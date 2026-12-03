@@ -44,6 +44,10 @@ public class Day01Linq : IPuzzle<int>
     }
 
     public string PrettyPrint(int output) => output.ToString();
+
+    public void AssertTests()
+    {
+    }
 }
 
 /// <summary>
@@ -62,22 +66,22 @@ public class Day01Linq : IPuzzle<int>
 [Puzzle(2026, 01, "Span")]
 public class Day01Span : IPuzzle<string>
 {
-public string SolvePart1(ReadOnlySpan<char> input)
-{
-    var countDict = new Dictionary<int, int>(input.Length / 4);
-    foreach (var line in input.EnumerateLines())
+    public string SolvePart1(ReadOnlySpan<char> input)
     {
-        var num = int.Parse(line);
-        ref var c = ref CollectionsMarshal.GetValueRefOrAddDefault(countDict, num, out _);
-        c += 1;
-    }
+        var countDict = new Dictionary<int, int>(input.Length / 4);
+        foreach (var line in input.EnumerateLines())
+        {
+            var num = int.Parse(line);
+            ref var c = ref CollectionsMarshal.GetValueRefOrAddDefault(countDict, num, out _);
+            c += 1;
+        }
 
-    return countDict
-        .OrderByDescending(x => x.Value)
-        .Take(3)
-        .Aggregate(1, (acc, item) => acc * item.Key)
-        .ToString();
-}
+        return countDict
+            .OrderByDescending(x => x.Value)
+            .Take(3)
+            .Aggregate(1, (acc, item) => acc * item.Key)
+            .ToString();
+    }
 
     public string SolvePart2(ReadOnlySpan<char> input)
     {
@@ -93,4 +97,7 @@ public string SolvePart1(ReadOnlySpan<char> input)
 
     public string PrettyPrint(string output) => output;
 
+    public void AssertTests()
+    {
+    }
 }
