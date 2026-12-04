@@ -18,7 +18,8 @@ var c = new Calendar(todaysStrategies.First().Year, 12)
 
 AnsiConsole.Write(c);
 
-AnsiConsole.MarkupLine($"[bold]Selected:[/] [u]{todaysStrategies.First().Year}[/] Day [u]{todaysStrategies.First().Day}[/]");
+AnsiConsole.MarkupLine(
+    $"[bold]Selected:[/] [u]{todaysStrategies.First().Year}[/] Day [u]{todaysStrategies.First().Day}[/]");
 
 var puzzle = DiscoverStrategy(todaysStrategies, AnsiConsole.Console);
 
@@ -37,31 +38,19 @@ if (runAnswer == "Run")
 
     puzzle.RunTests();
 
-    await AnsiConsole.Live(table)
-        .StartAsync(async ctx =>
-        {
-            var t1 = Task.Run(() =>
-            {
-                var timestamp = Stopwatch.GetTimestamp();
-                var part1 = puzzle.RunPart1();
-                var elapsed = Stopwatch.GetElapsedTime(timestamp);
-                table.UpdateCell(0, 0, part1);
-                table.UpdateCell(1, 0, new Markup($"Took {elapsed}"));
-                ctx.Refresh();
-            });
+    var timestamp1 = Stopwatch.GetTimestamp();
+    var part1 = puzzle.RunPart1();
+    var elapsed1 = Stopwatch.GetElapsedTime(timestamp1);
+    table.UpdateCell(0, 0, part1);
+    table.UpdateCell(1, 0, new Markup($"Took {elapsed1}"));
 
-            var t2 = Task.Run(() =>
-            {
-                var timestamp = Stopwatch.GetTimestamp();
-                var part2 = puzzle.RunPart2();
-                var elapsed = Stopwatch.GetElapsedTime(timestamp);
-                table.UpdateCell(0, 1, part2);
-                table.UpdateCell(1, 1, new Markup($"Took {elapsed}"));
-                ctx.Refresh();
-            });
+    var timestamp2 = Stopwatch.GetTimestamp();
+    var part2 = puzzle.RunPart2();
+    var elapsed2 = Stopwatch.GetElapsedTime(timestamp2);
+    table.UpdateCell(0, 1, part2);
+    table.UpdateCell(1, 1, new Markup($"Took {elapsed2}"));
 
-            await Task.WhenAll(t1, t2);
-        });
+    AnsiConsole.Write(table);
 }
 else if (runAnswer == "Benchmark")
 {

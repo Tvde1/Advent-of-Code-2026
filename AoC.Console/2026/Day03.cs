@@ -7,6 +7,17 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 namespace AoC.Console._2026;
 
 /// <summary>
+/// BenchmarkDotNet v0.14.0, Windows 11 (10.0.26300.9974)
+/// Unknown processor
+///     .NET SDK 11.0.100
+///     [Host]     : .NET 11.0.0 (11.0.26.53018), X64 AOT AVX2
+/// DefaultJob : .NET 11.0.0 (11.0.26.53018), X64 RyuJIT AVX2
+///
+///
+///     | Method | Mean       | Error     | StdDev    | Allocated |
+///     |------- |-----------:|----------:|----------:|----------:|
+///     | Part1  |   160.3 us |   3.48 us |  10.22 us |         - |
+///     | Part2  | 9,424.4 us | 213.24 us | 618.65 us |         - |
 /// </summary>
 [Puzzle(2026, 03)]
 public class Day03 : IPuzzle<int>
@@ -124,34 +135,34 @@ public class Day03 : IPuzzle<int>
         Assert.Equal(map1.At(1, 0), '.');
         Assert.Equal(map1.At(4, 4), '#');
     }
-}
 
-internal readonly ref struct TwoDimensionalSpan
-{
-    private readonly ReadOnlySpan<char> _data;
-
-    public readonly int Width;
-    public readonly int Height;
-
-    public TwoDimensionalSpan(ReadOnlySpan<char> input)
+    private readonly ref struct TwoDimensionalSpan
     {
-        _data = input;
-        Width = input.IndexOf(Environment.NewLine);
-        Height = (input.Length + Environment.NewLine.Length) / (Width + Environment.NewLine.Length);
-    }
+        private readonly ReadOnlySpan<char> _data;
 
-    public char? At(int x, int y)
-    {
-        if (x < 0 || x >= Width)
+        public readonly int Width;
+        public readonly int Height;
+
+        public TwoDimensionalSpan(ReadOnlySpan<char> input)
         {
-            return null;
+            _data = input;
+            Width = input.IndexOf(Environment.NewLine);
+            Height = (input.Length + Environment.NewLine.Length) / (Width + Environment.NewLine.Length);
         }
 
-        if (y < 0 || y >= Height)
+        public char? At(int x, int y)
         {
-            return null;
-        }
+            if (x < 0 || x >= Width)
+            {
+                return null;
+            }
 
-        return _data[y * (Width + Environment.NewLine.Length) + x];
+            if (y < 0 || y >= Height)
+            {
+                return null;
+            }
+
+            return _data[y * (Width + Environment.NewLine.Length) + x];
+        }
     }
 }

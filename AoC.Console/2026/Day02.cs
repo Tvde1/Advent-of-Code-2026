@@ -28,8 +28,6 @@ public class Day02 : IPuzzle<int>
 
     public int SolvePart2(ReadOnlySpan<char> input)
     {
-        Debug.Assert(new string(SortForLongestPath("vrvbvg")) == "rvvvbg");
-
         var sorted = SortForLongestPath(input);
 
         return GetDistanceLength(sorted);
@@ -72,5 +70,6 @@ public class Day02 : IPuzzle<int>
 
     public void AssertTests()
     {
+        Debug.Assert(new string(SortForLongestPath("yvyorvbvg")) == "rvvvbgyyo");
     }
 }
