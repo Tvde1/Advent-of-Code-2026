@@ -57,11 +57,11 @@ public class Day02 : IPuzzle<int>
             // Because we start at R, put those first
             'r' => 1,
             // Then go from back to front to maximize length
-            'o' => 6,
-            'y' => 5,
-            'g' => 4,
-            'b' => 3,
             'v' => 2,
+            'b' => 3,
+            'g' => 4,
+            'y' => 5,
+            'o' => 6,
         }).ToArray();
         return sorted;
     }
