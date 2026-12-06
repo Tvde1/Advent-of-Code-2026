@@ -1,6 +1,4 @@
-﻿using System.Reflection;
-using AoC.Console.Framework;
-using BenchmarkDotNet.Attributes;
+﻿using AoC.Console.Framework;
 using Spectre.Console;
 
 namespace AoC.Console._2026;
@@ -9,7 +7,7 @@ namespace AoC.Console._2026;
 ///
 /// </summary>
 [Puzzle(2026, 06)]
-public class Day06 : IPuzzle<int, string>
+public class Day06 : IPuzzle<int, (int X, int Y)>
 {
     record struct Connection(int From, int[] To)
     {
@@ -74,7 +72,7 @@ public class Day06 : IPuzzle<int, string>
         return middle;
     }
 
-    public string SolvePart2(ReadOnlySpan<char> input)
+    public (int X, int Y) SolvePart2(ReadOnlySpan<char> input)
     {
         // input = "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3";
 
@@ -112,7 +110,7 @@ public class Day06 : IPuzzle<int, string>
 
         // ok, we have the map again (except bottom right corner.. bug)
 
-        PrintMap(map);
+        // PrintMap(map);
 
         // Muhaha let's do this manually
         var lightOneAt = WhereIs(1); // 36, 27
@@ -122,77 +120,53 @@ public class Day06 : IPuzzle<int, string>
 
         var targetLightOne = (X: 47, Y: 30);
         var targetLightTwo = (X: 29, Y: 59);
-        // The light with ID 1 goes at coordinates 47,30.
-        // The light with ID 2 goes at coordinates 29,59.
-        // The light with ID 3 goes at coordinates 56,35.
+        var targetLightThree = (X: 56, Y: 35);
 
 
-        Func<(int,int),(int,int)> FindFlipRotation()
+        IEnumerable<Func<(int X, int Y), (int X, int Y)>> Rotations()
         {
-            int xOffsetBetweenOneAndTwo = lightOneAt.X - lightTwoAt.X;
-            int yOffsetBetweenOneAndTwo = lightOneAt.Y - lightTwoAt.Y;
+            yield return x => x;
+            yield return x => (x.X, -x.Y);
+            yield return x => (-x.X, x.Y);
+            yield return x => (-x.X, -x.Y);
 
-            int targetXOffset = targetLightOne.X - targetLightTwo.X;
-            int targetYOffset = targetLightOne.Y - targetLightTwo.Y;
-
-            var shouldFlipX = Math.Sign(xOffsetBetweenOneAndTwo) != Math.Sign(targetXOffset);
-            var shouldFlipY = Math.Sign(yOffsetBetweenOneAndTwo) != Math.Sign(targetYOffset);
-
-            return (c) => (c.Item1 * (shouldFlipX ? -1 : 1), c.Item2 * (shouldFlipY ? -1 : 1));
+            yield return x => (x.Y, x.X);
+            yield return x => (-x.Y, x.X);
+            yield return x => (x.Y, -x.X);
+            yield return x => (-x.Y, -x.X);
         }
 
-        Func<(int, int), (double, double)> FindScaleRotation()
+        foreach (var rotation in Rotations())
         {
-            var sourceVectorX = lightTwoAt.X - lightOneAt.X;
-            var sourceVectorY = lightTwoAt.Y - lightOneAt.Y;
+            var rotatedLightOne = rotation(lightOneAt);
 
-            var targetVectorX = targetLightTwo.X - targetLightOne.X;
-            var targetVectorY = targetLightTwo.Y - targetLightOne.Y;
+            AnsiConsole.WriteLine($"Trying rotation: {rotation.ToString()}");
 
-            var sourceDist = Math.Sqrt(Math.Pow(sourceVectorX, 2) + Math.Pow(sourceVectorY, 2));
-            var targetDist = Math.Sqrt(Math.Pow(targetVectorX, 2) + Math.Pow(targetVectorY, 2));
+            var offsetToTarget = (targetLightOne.X - rotatedLightOne.X, targetLightOne.Y - rotatedLightOne.Y);
 
-            // TODO: should be float?
-            var scale = targetDist / sourceDist;
+            Assert.Equal(AddOffset(rotatedLightOne, offsetToTarget), targetLightOne);
 
-            return c => (c.Item1 * scale, c.Item2 * scale);
+            // let's check
+            var possibleTargetLightTwo = AddOffset(rotation(lightTwoAt), offsetToTarget);
+            var matchesTwo = (possibleTargetLightTwo == targetLightTwo);
+            AnsiConsole.WriteLine("Matches?: " + matchesTwo);
+
+            var possibleTargetLightThree = AddOffset(rotation(lightThreeAt), offsetToTarget);
+            var matchesThree = (possibleTargetLightThree == targetLightThree);
+            AnsiConsole.WriteLine("Matches?: " + matchesThree);
+
+            if (matchesTwo && matchesThree)
+            {
+                return AddOffset(rotation(lightTwentyTwentySixAt), offsetToTarget);
+            }
         }
 
-        Func<(double, double), (int, int)> FindRotateRotation()
-        {
+        return (-1, -1);
 
+        static (int X, int Y) AddOffset((int X, int Y) coordinate, (int X, int Y) offset)
+        {
+            return (coordinate.X + offset.X, coordinate.Y + offset.Y);
         }
-
-        var offsetX = 47 - lightOneAt.X; // 11
-        var offsetY = 30 - lightOneAt.Y; // 3
-
-        // 18, 12
-        var whereWouldTwoEndUp = (X: lightTwoAt.X + offsetX, Y: lightTwoAt.Y + offsetY);
-
-        var stretchX = 29f / whereWouldTwoEndUp.X;
-        var stretchY = 59f / whereWouldTwoEndUp.Y;
-
-        var withThisRuleThreeWouldBeAt =
-            (X: (lightThreeAt.X + offsetX) * stretchX, Y: (lightThreeAt.Y + offsetY) * stretchY);
-        var orAt =
-            (X: (lightThreeAt.X + offsetY) * stretchY, Y: (lightThreeAt.Y + offsetX) * stretchX);
-        Assert.Equal(withThisRuleThreeWouldBeAt, (56, 35));
-
-
-        var isFlipped = whereWouldTwoEndUp switch
-        {
-            (29, 59) => false,
-            (59, 29) => true,
-            _ => throw new InvalidOperationException("I have no idea"),
-        };
-
-        var str = (isFlipped) switch
-        {
-            false => $"{lightTwentyTwentySixAt.X + offsetX},{lightTwentyTwentySixAt.Y + offsetY}",
-            true => $"{lightTwentyTwentySixAt.Y + offsetX},{lightTwentyTwentySixAt.X + offsetY}",
-        };
-
-        return str;
 
         (int X, int Y) WhereIs(int target)
         {
@@ -318,7 +292,7 @@ public class Day06 : IPuzzle<int, string>
 
     public string PrettyPrint(int output) => output.ToString();
 
-    public string PrettyPrint(string output) => output;
+    public string PrettyPrint((int X,int Y) output) => $"{output.X},{output.Y}";
 
     public void AssertTests()
     {
