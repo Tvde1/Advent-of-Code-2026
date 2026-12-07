@@ -4,7 +4,17 @@ using Spectre.Console;
 namespace AoC.Console._2026;
 
 /// <summary>
-///
+// BenchmarkDotNet v0.14.0, Windows 11 (10.0.26300.9974)
+// Unknown processor
+// .NET SDK 11.0.100
+//   [Host]     : .NET 11.0.0 (11.0.26.53018), X64 AOT AVX2
+//   DefaultJob : .NET 11.0.0 (11.0.26.53018), X64 RyuJIT AVX2
+//
+//
+// | Method | Mean     | Error     | StdDev    | Median   | Allocated |
+// |------- |---------:|----------:|----------:|---------:|----------:|
+// | Part1  | 2.091 ms | 0.0474 ms | 0.1382 ms | 2.076 ms |  32.46 MB |
+// | Part2  | 2.057 ms | 0.0591 ms | 0.1706 ms | 1.987 ms |  32.46 MB |
 /// </summary>
 [Puzzle(2026, 06)]
 public class Day06 : IPuzzle<int, (int X, int Y)>
@@ -140,7 +150,7 @@ public class Day06 : IPuzzle<int, (int X, int Y)>
         {
             var rotatedLightOne = rotation(lightOneAt);
 
-            AnsiConsole.WriteLine($"Trying rotation: {rotation.ToString()}");
+            // AnsiConsole.WriteLine($"Trying rotation: {rotation.ToString()}");
 
             var offsetToTarget = (targetLightOne.X - rotatedLightOne.X, targetLightOne.Y - rotatedLightOne.Y);
 
@@ -149,11 +159,11 @@ public class Day06 : IPuzzle<int, (int X, int Y)>
             // let's check
             var possibleTargetLightTwo = AddOffset(rotation(lightTwoAt), offsetToTarget);
             var matchesTwo = (possibleTargetLightTwo == targetLightTwo);
-            AnsiConsole.WriteLine("Matches?: " + matchesTwo);
+            // AnsiConsole.WriteLine("Matches?: " + matchesTwo);
 
             var possibleTargetLightThree = AddOffset(rotation(lightThreeAt), offsetToTarget);
             var matchesThree = (possibleTargetLightThree == targetLightThree);
-            AnsiConsole.WriteLine("Matches?: " + matchesThree);
+            // AnsiConsole.WriteLine("Matches?: " + matchesThree);
 
             if (matchesTwo && matchesThree)
             {
