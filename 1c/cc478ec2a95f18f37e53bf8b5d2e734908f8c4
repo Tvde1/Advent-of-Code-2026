@@ -1,0 +1,14 @@
+AoC.Console/2026/Day08.cs
+  h_bca5fe2a71b8b3 1-283
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "1ccc478ec2a95f18f37e53bf8b5d2e734908f8c4",
+  "prompts": {},
+  "humans": {
+    "h_bca5fe2a71b8b3": {
+      "author": "Tim van den Essen <tim.van.den.essen@wolfpackit.nl>"
+    }
+  }
+}
