@@ -36,7 +36,9 @@ if (runAnswer == "Run")
         .AddEmptyRow()
         .AddEmptyRow();
 
+    #if DEBUG
     puzzle.RunTests();
+    #endif
 
     var timestamp1 = Stopwatch.GetTimestamp();
     var part1 = puzzle.RunPart1();

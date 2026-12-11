@@ -196,12 +196,6 @@ public class Day07 : IPuzzle<ShovelCoordinate>
     {
         // AnsiConsole.WriteLine($"Reading {requestedLocation} for: {string.Join("->", isDependingOn)}");
 
-        if (isDependingOn.Count > 35)
-        {
-            // I am evil
-            // return ShovelCoordinate.Forbidden;
-        }
-
         if (!isDependingOn.Add(requestedLocation))
         {
             // We are trying to calculate a location which we depend on to calculate aka a loop

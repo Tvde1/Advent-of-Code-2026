@@ -111,105 +111,105 @@ public class Day08 : IPuzzle<string>
         // return string.Join(string.Empty, newPassword);
 
 
-
-
-        // Try 3
-
-        char BadPasswordCharAt(long index)
-        {
-            // Spot 6 (Iteration 1), password has length 5 (seed), at the 6th spot we take the first item
-            // Spot 7 (Iteration 2), password has length 6, at 7th spot we take the third item because (iteration 2 = skip itr1 + take 2, right to left)
-            // Spot 8 (Iteration 2), ...................... at 8th spot we take the second item because (iteration 2 = skip itr + take 2, then left)
-            // Spot 9 (Itr       3),                        at 9th spot         take fifth item
-            // hmm, this nears the iterator we made earlier
-
-            if (index < parameters.Seed.Length)
-            {
-                return parameters.Seed[(int) index];
-            }
-
-            var indexThisIsBuiltOn = Iter()
-                .SelectMany(x => x)
-                .Skip((int) (index - parameters.Seed.Length))
-                .First();
-
-            return PasswordCharAt(indexThisIsBuiltOn);
-        }
-
-
-
-
-        // 1 32 543 7654 98765 11109876
-
-        // index:  0 1 2 3 4 | 5 | 6 7 | 8 9 10 | 11 12 13 14
-        // char:   a b c d e | a | c b | e d c  | c  a  e  d
-        // ref:                0 | 2 1 | 4 3 2  | 6  5  4  3 -> there is a pattern of group * 2 - index in group
-        // group:   (seed)   | 0 |  1  |   2    |     3
-        //                                                   -> group starts at index = seed + (g+1)*(g/2)
-
-        index - seedLen = (g + 1) * (g / 2);
-
-
-        int FindCharInGroup(int group, int groupIndex)
-        {
-            return (group * 2) - groupIndex;
-        }
-
-        int FindGroupAndCharIndex(int index)
-        {
-            var seedLen = 5;
-
-            // n(n + 1)/2
-
-            (index - seedLen) = g * (g + 1) / 2;
-
-            (index - seedLen) * 2 = g * (g + 1);
-
-
-            (index - seedLen) * 2 = g * (g + 1);
-                                  = g^2 + g;
-
-
-            g^2 + g - ((index - seedLen) * 2) = 0;
-
-
-
-
-
-        }
-
-
-
-        char GoodPasswordCharAt(long index)
-        {
-            if (index < parameters.Seed.Length)
-            {
-                return parameters.Seed[(int) index];
-            }
-
-
-        }
-
-
-
-        Assert.Equal(PasswordCharAt(5), 'a');
-
-        Assert.Equal(PasswordCharAt(6), 'c');
-        Assert.Equal(PasswordCharAt(7), 'b');
-
-        Assert.Equal(PasswordCharAt(8), 'e');
-        Assert.Equal(PasswordCharAt(9), 'd');
-        Assert.Equal(PasswordCharAt(10), 'c');
-
-        Assert.Equal(PasswordCharAt(11), 'c');
-        Assert.Equal(PasswordCharAt(12), 'a');
-        Assert.Equal(PasswordCharAt(13), 'e');
-        Assert.Equal(PasswordCharAt(14), 'd');
-
-
-
-        return string.Join(string.Empty, Enumerable.Range((int)parameters.PasswordStart -1, parameters.PasswordLength)
-            .Select(PasswordCharAt));
+        //
+        //
+        // // Try 3
+        //
+        // char BadPasswordCharAt(long index)
+        // {
+        //     // Spot 6 (Iteration 1), password has length 5 (seed), at the 6th spot we take the first item
+        //     // Spot 7 (Iteration 2), password has length 6, at 7th spot we take the third item because (iteration 2 = skip itr1 + take 2, right to left)
+        //     // Spot 8 (Iteration 2), ...................... at 8th spot we take the second item because (iteration 2 = skip itr + take 2, then left)
+        //     // Spot 9 (Itr       3),                        at 9th spot         take fifth item
+        //     // hmm, this nears the iterator we made earlier
+        //
+        //     if (index < parameters.Seed.Length)
+        //     {
+        //         return parameters.Seed[(int) index];
+        //     }
+        //
+        //     var indexThisIsBuiltOn = Iter()
+        //         .SelectMany(x => x)
+        //         .Skip((int) (index - parameters.Seed.Length))
+        //         .First();
+        //
+        //     return PasswordCharAt(indexThisIsBuiltOn);
+        // }
+        //
+        //
+        //
+        //
+        // // 1 32 543 7654 98765 11109876
+        //
+        // // index:  0 1 2 3 4 | 5 | 6 7 | 8 9 10 | 11 12 13 14
+        // // char:   a b c d e | a | c b | e d c  | c  a  e  d
+        // // ref:                0 | 2 1 | 4 3 2  | 6  5  4  3 -> there is a pattern of group * 2 - index in group
+        // // group:   (seed)   | 0 |  1  |   2    |     3
+        // //                                                   -> group starts at index = seed + (g+1)*(g/2)
+        //
+        // index - seedLen = (g + 1) * (g / 2);
+        //
+        //
+        // int FindCharInGroup(int group, int groupIndex)
+        // {
+        //     return (group * 2) - groupIndex;
+        // }
+        //
+        // int FindGroupAndCharIndex(int index)
+        // {
+        //     var seedLen = 5;
+        //
+        //     // n(n + 1)/2
+        //
+        //     (index - seedLen) = g * (g + 1) / 2;
+        //
+        //     (index - seedLen) * 2 = g * (g + 1);
+        //
+        //
+        //     (index - seedLen) * 2 = g * (g + 1);
+        //                           = g^2 + g;
+        //
+        //
+        //     g^2 + g - ((index - seedLen) * 2) = 0;
+        //
+        //
+        //
+        //
+        //
+        // }
+        //
+        //
+        //
+        // char GoodPasswordCharAt(long index)
+        // {
+        //     if (index < parameters.Seed.Length)
+        //     {
+        //         return parameters.Seed[(int) index];
+        //     }
+        //
+        //
+        // }
+        //
+        //
+        //
+        // Assert.Equal(PasswordCharAt(5), 'a');
+        //
+        // Assert.Equal(PasswordCharAt(6), 'c');
+        // Assert.Equal(PasswordCharAt(7), 'b');
+        //
+        // Assert.Equal(PasswordCharAt(8), 'e');
+        // Assert.Equal(PasswordCharAt(9), 'd');
+        // Assert.Equal(PasswordCharAt(10), 'c');
+        //
+        // Assert.Equal(PasswordCharAt(11), 'c');
+        // Assert.Equal(PasswordCharAt(12), 'a');
+        // Assert.Equal(PasswordCharAt(13), 'e');
+        // Assert.Equal(PasswordCharAt(14), 'd');
+        //
+        //
+        //
+        // return string.Join(string.Empty, Enumerable.Range((int)parameters.PasswordStart -1, parameters.PasswordLength)
+        //     .Select(PasswordCharAt));
 
         return "0";
 
