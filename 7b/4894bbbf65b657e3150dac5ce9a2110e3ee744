@@ -1,0 +1,14 @@
+AoC.Console/AoC.Console.csproj
+  h_bca5fe2a71b8b3 18-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "7b4894bbbf65b657e3150dac5ce9a2110e3ee744",
+  "prompts": {},
+  "humans": {
+    "h_bca5fe2a71b8b3": {
+      "author": "Tim van den Essen <tim.van.den.essen@wolfpackit.nl>"
+    }
+  }
+}
