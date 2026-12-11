@@ -1,0 +1,18 @@
+AoC.Console/2026/Day08.cs
+  h_bca5fe2a71b8b3 114-212
+AoC.Console/Program.cs
+  h_bca5fe2a71b8b3 39,41
+AoC.SourceGens/PuzzleSourceGenerator.cs
+  h_bca5fe2a71b8b3 31-32,34,36-43,57-59,61-69,71-74,78-82,84-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.10",
+  "base_commit_sha": "959ca9a58fc70e0af60502d2812f2d834d9d2c58",
+  "prompts": {},
+  "humans": {
+    "h_bca5fe2a71b8b3": {
+      "author": "Tim van den Essen <tim.van.den.essen@wolfpackit.nl>"
+    }
+  }
+}
